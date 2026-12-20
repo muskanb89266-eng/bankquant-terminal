@@ -14,6 +14,7 @@ from st_utils import (
     cached_presets,
     init_session_state,
 )
+from echarts_theme import install_echarts_dark_theme
 from styles import apply_theme
 
 st.set_page_config(
@@ -24,6 +25,7 @@ st.set_page_config(
 )
 
 apply_theme()  # forced dark theme + custom CSS (styles.py)
+install_echarts_dark_theme()  # readable text/tooltips in every chart (echarts_theme.py)
 init_session_state()
 
 
