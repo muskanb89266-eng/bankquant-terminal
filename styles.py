@@ -1,13 +1,55 @@
 import streamlit as st
 
 CSS = """
-/* Main page background */
-.stApp,
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"],
-[data-testid="stHeader"],
-[data-testid="stBottom"] > div {
+/* Force page + text colors regardless of system theme */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"],
+[data-testid="stHeader"], [data-testid="stBottom"] > div {
     background-color: #0B1220 !important;
+    color: #E6EDF7 !important;
+}
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp label,
+.stApp span, .stApp li, [data-testid="stMarkdownContainer"],
+[data-testid="stWidgetLabel"] p, section[data-testid="stSidebar"] * {
+    color: #E6EDF7 !important;
+}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: #E6EDF7 !important; }
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * { color: #8FA3BF !important; }
+
+/* Inputs, dropdowns, number boxes */
+.stTextInput input, .stNumberInput input, textarea,
+div[data-baseweb="select"] > div, div[data-baseweb="input"],
+div[data-baseweb="base-input"] {
+    background-color: #0B1220 !important;
+    color: #E6EDF7 !important;
+    border-color: #1F2A44 !important;
+}
+div[data-baseweb="popover"] *, ul[role="listbox"] {
+    background-color: #111A2E !important;
+    color: #E6EDF7 !important;
+}
+.stNumberInput button { background-color: #111A2E !important; color: #E6EDF7 !important; }
+
+/* Buttons */
+.stButton > button, .stDownloadButton > button {
+    background-color: #111A2E !important;
+    color: #E6EDF7 !important;
+    border: 1px solid #1F2A44 !important;
+}
+.stButton > button[kind="primary"] { background-color: #2563EB !important; border: none !important; }
+
+/* Alert boxes (the yellow note) */
+[data-testid="stAlert"] {
+    background-color: #1F2A44 !important;
+    border: 1px solid #FFB020 !important;
+    border-radius: 10px;
+}
+[data-testid="stAlert"] * { color: #FFD580 !important; }
+
+/* Tabs, expanders, tables */
+button[data-baseweb="tab"] { color: #8FA3BF !important; }
+button[data-baseweb="tab"][aria-selected="true"] { color: #E6EDF7 !important; }
+[data-testid="stExpander"] { background: #111A2E; border: 1px solid #1F2A44; border-radius: 10px; }
+[data-testid="stDataFrame"] { background: #111A2E; }
 }
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
