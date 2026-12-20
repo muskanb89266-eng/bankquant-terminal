@@ -1,14 +1,11 @@
 [theme]
+base = "dark"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
 baseRadius = "8px"
 buttonRadius = "8px"
-paddingTop = "1rem"
-paddingBottom = "2rem"
 showSidebarBorder = true
-
-[theme.dark]
 primaryColor = "#2563EB"
 backgroundColor = "#0B1220"
 secondaryBackgroundColor = "#111A2E"
@@ -22,45 +19,12 @@ violetColor = "#8B5CF6"
 blueColor = "#3B82F6"
 dataframeBorderColor = "#1F2A44"
 dataframeHeaderBackgroundColor = "#16213A"
-dataframeHeaderTextColor = "#E6EDF7"
 chartCategoricalColors = ["#3B82F6", "#00C48C", "#8B5CF6", "#FFB020", "#FF4D5E", "#06B6D4", "#EC4899"]
 
-[theme.dark.sidebar]
+[theme.sidebar]
 backgroundColor = "#0E1729"
 secondaryBackgroundColor = "#16213A"
-textColor = "#E6EDF7"
 borderColor = "#1F2A44"
-primaryColor = "#2563EB"
-linkColor = "#60A5FA"
-codeBackgroundColor = "#16213A"
-codeTextColor = "#E6EDF7"
-
-[theme.light]
-primaryColor = "#2563EB"
-backgroundColor = "#F3F6FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
-borderColor = "#CBD5E1"
-linkColor = "#1D4ED8"
-greenColor = "#059669"
-redColor = "#DC2626"
-orangeColor = "#D97706"
-violetColor = "#7C3AED"
-blueColor = "#2563EB"
-dataframeBorderColor = "#CBD5E1"
-dataframeHeaderBackgroundColor = "#E2E8F0"
-dataframeHeaderTextColor = "#0F172A"
-chartCategoricalColors = ["#2563EB", "#059669", "#7C3AED", "#D97706", "#DC2626", "#0891B2", "#DB2777"]
-
-[theme.light.sidebar]
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#EEF2F8"
-textColor = "#0F172A"
-borderColor = "#CBD5E1"
-primaryColor = "#2563EB"
-linkColor = "#1D4ED8"
-codeBackgroundColor = "#EEF2F8"
-codeTextColor = "#0F172A"
 
 [client]
 toolbarMode = "minimal"
