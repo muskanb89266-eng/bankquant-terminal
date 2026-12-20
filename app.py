@@ -13,6 +13,8 @@ from st_utils import (
     init_session_state,
 )
 
+from styles import apply_theme
+
 st.set_page_config(
     page_title="BankQuant Terminal",
     page_icon=":material/account_balance:",
@@ -20,6 +22,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+apply_theme()
 init_session_state()
 
 # Navigation across all quantitative modules (uses app_pages/, never legacy pages/)
