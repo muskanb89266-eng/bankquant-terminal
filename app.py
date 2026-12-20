@@ -3,16 +3,17 @@ from __future__ import annotations
 
 import streamlit as st
 
+from bank_catalog import ALL_LABELS, to_symbol
 from st_utils import (
     HORIZONS,
     SUPPORTED_BASE_CURRENCIES,
     apply_preset_callback,
+    basket_labels,
     cached_demo_snapshot,
     cached_market_statuses,
     cached_presets,
     init_session_state,
 )
-
 from styles import apply_theme
 
 st.set_page_config(
@@ -22,8 +23,35 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-apply_theme()
+apply_theme()  # forced dark theme + custom CSS (styles.py)
 init_session_state()
+
+
+def _sync_basket_widgets() -> None:
+    """Push st.session_state.basket into the sidebar basket widgets."""
+    known, custom = basket_labels(st.session_state.basket)
+    st.session_state["basket_pick"] = known
+    st.session_state["basket_extra"] = ", ".join(custom)
+
+
+def _on_preset(code: str, take: int = 4) -> None:
+    apply_preset_callback(code, take)
+    _sync_basket_widgets()
+
+
+def _on_basket_change() -> None:
+    """Rebuild the basket whenever the dropdown or the extra-ticker box changes."""
+    syms = [to_symbol(lbl) for lbl in st.session_state.get("basket_pick", [])]
+    extra = [s.strip().upper() for s in st.session_state.get("basket_extra", "").split(",") if s.strip()]
+    syms += [s for s in extra if s not in syms]
+    if syms:
+        st.session_state.basket = syms
+        if st.session_state.active_symbol not in syms:
+            st.session_state.active_symbol = syms[0]
+
+
+if "basket_pick" not in st.session_state:
+    _sync_basket_widgets()
 
 # Navigation across all quantitative modules (uses app_pages/, never legacy pages/)
 pages = [
@@ -86,21 +114,25 @@ with st.sidebar:
     preset_codes = ["GLOBAL", "IN", "US", "GB", "EU", "JP"]
     with st.container(horizontal=True):
         for code in preset_codes[:3]:
-            st.button(code, key=f"preset_{code}", width="stretch", on_click=apply_preset_callback, args=(code, 4))
+            st.button(code, key=f"preset_{code}", width="stretch", on_click=_on_preset, args=(code, 4))
     with st.container(horizontal=True):
         for code in preset_codes[3:]:
-            st.button(code, key=f"preset_{code}", width="stretch", on_click=apply_preset_callback, args=(code, 4))
+            st.button(code, key=f"preset_{code}", width="stretch", on_click=_on_preset, args=(code, 4))
 
-    basket_text = st.text_input(
-        "Active bank basket (comma-separated)",
-        value=", ".join(st.session_state.basket),
-        help="Any Yahoo Finance ticker worldwide: e.g. HDFCBANK.NS, JPM, HSBA.L, 8306.T, 1398.HK, BNP.PA",
+    st.multiselect(
+        "Active bank basket (click and type a bank name)",
+        options=ALL_LABELS,
+        key="basket_pick",
+        on_change=_on_basket_change,
+        help="Pick banks from any country. Type part of a name (e.g. 'baroda', 'hsbc') or a country (e.g. 'india').",
     )
-    parsed = [s.strip().upper() for s in basket_text.split(",") if s.strip()]
-    if parsed and parsed != st.session_state.basket:
-        st.session_state.basket = parsed
-        if st.session_state.active_symbol not in parsed:
-            st.session_state.active_symbol = parsed[0]
+    st.text_input(
+        "Other tickers not in the list (comma-separated)",
+        key="basket_extra",
+        on_change=_on_basket_change,
+        placeholder="e.g. 1398.HK, BNP.PA",
+        help="Any Yahoo Finance ticker worldwide.",
+    )
 
     col_a, col_b = st.columns(2)
     with col_a:

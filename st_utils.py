@@ -14,6 +14,12 @@ BACKEND_DIR = ROOT_DIR / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from bank_catalog import (
+    ALL_LABELS,
+    label_for,
+    labels_for_region,
+    to_symbol,
+)
 from app.api.routes_horizon import load_aligned_basket
 from app.config import settings
 from app.models.ardl import run_ardl_analysis
@@ -173,3 +179,42 @@ def apply_preset_callback(preset_code: str, take: int = 4) -> None:
     ccy_map = {"IN": "INR", "GB": "GBP", "EU": "EUR", "JP": "JPY", "US": "USD", "GLOBAL": "USD"}
     if preset_code in ccy_map:
         st.session_state.base_currency = ccy_map[preset_code]
+
+
+def bank_picker(
+    label: str,
+    default_symbol: str,
+    key: str,
+    region: str | None = None,
+    help: str | None = None,
+) -> str:
+    """Searchable bank dropdown. Returns a ticker symbol.
+
+    Click the box and type part of a bank name (e.g. "baroda", "barclays") or a
+    country (e.g. "india"). Anything not in the catalog can still be typed and
+    confirmed with Enter, so every Yahoo Finance ticker keeps working.
+    """
+    options = labels_for_region(region) if region else ALL_LABELS
+    options = list(options)
+    current = label_for(default_symbol)
+    if current not in options:  # custom ticker or one outside the chosen region
+        options = [current] + options
+    value = st.selectbox(
+        label,
+        options,
+        index=options.index(current),
+        key=f"{key}__{current}",  # new key when the default changes, so presets/other pages refresh it
+        accept_new_options=True,
+        placeholder="Type a bank name or ticker...",
+        help=help or "Type a bank name, country or ticker. Press Enter to use a custom ticker.",
+    )
+    return to_symbol(value)
+
+
+def basket_labels(symbols: List[str]) -> tuple[List[str], List[str]]:
+    """Split a basket into (catalog labels, custom tickers not in the catalog)."""
+    known, custom = [], []
+    for s in symbols:
+        lab = label_for(s)
+        (known if lab in ALL_LABELS else custom).append(lab if lab in ALL_LABELS else s)
+    return known, custom
