@@ -164,6 +164,46 @@ button[data-baseweb="tab"][aria-selected="true"] { color: #E6EDF7 !important; }
 }
 [data-testid="stTooltipIcon"] svg { fill: #8FA3BF !important; }
 
+/* ---------- Pills / segmented controls (robust selectors) ---------- */
+[data-testid="stButtonGroup"] button,
+[data-testid="stPills"] button,
+button[kind="pills"], button[kind="segmented_control"] {
+    background-color: #111A2E !important;
+    color: #E6EDF7 !important;
+    border: 1px solid #1F2A44 !important;
+}
+[data-testid="stButtonGroup"] button *, [data-testid="stPills"] button *,
+button[kind="pills"] *, button[kind="segmented_control"] * {
+    color: #E6EDF7 !important;
+}
+[data-testid="stButtonGroup"] button:hover, [data-testid="stPills"] button:hover {
+    border-color: #3B82F6 !important;
+}
+[data-testid="stButtonGroup"] button[kind$="Active"],
+[data-testid="stButtonGroup"] button[aria-checked="true"],
+[data-testid="stButtonGroup"] button[aria-pressed="true"],
+button[kind="pillsActive"], button[kind="segmented_controlActive"] {
+    background-color: #2563EB !important;
+    border-color: #3B82F6 !important;
+}
+[data-testid="stButtonGroup"] button[kind$="Active"] *,
+[data-testid="stButtonGroup"] button[aria-checked="true"] *,
+button[kind="pillsActive"] *, button[kind="segmented_controlActive"] * {
+    color: #FFFFFF !important;
+}
+
+/* ---------- Tooltips (hover help, page-name hints) ---------- */
+[data-testid="stTooltipContent"], div[data-baseweb="tooltip"], div[role="tooltip"],
+[data-testid="stTooltipContent"] *, div[data-baseweb="tooltip"] *, div[role="tooltip"] * {
+    background-color: #111A2E !important;
+    color: #E6EDF7 !important;
+    border-color: #1F2A44 !important;
+}
+[data-testid="stTooltipContent"], div[data-baseweb="tooltip"] > div {
+    border: 1px solid #1F2A44 !important;
+    border-radius: 8px !important;
+}
+
 /* ---------- Hide default Streamlit chrome ---------- */
 #MainMenu, footer { visibility: hidden; }
 </style>
