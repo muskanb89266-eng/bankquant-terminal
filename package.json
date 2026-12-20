@@ -1,0 +1,10 @@
+{
+  "name": "bankquant-terminal",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "backend/.venv/Scripts/python.exe -m pytest backend/tests -v"
+  }
+}

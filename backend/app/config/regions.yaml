@@ -1,0 +1,849 @@
+regions:
+  IN:
+    name: India
+    flag: "🇮🇳"
+    country_code: IN
+    locale: en-IN
+    currency: INR
+    currency_symbol: "₹"
+    exchanges:
+      - code: NSE
+        suffix: ".NS"
+        name: National Stock Exchange of India
+        timezone: Asia/Kolkata
+        open_time: "09:15"
+        close_time: "15:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: IN
+      - code: BSE
+        suffix: ".BO"
+        name: Bombay Stock Exchange
+        timezone: Asia/Kolkata
+        open_time: "09:15"
+        close_time: "15:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: IN
+    default_exchange: NSE
+    benchmark_index:
+      symbol: "^NSEBANK"
+      name: Nifty Bank
+      fallback_symbol: "BANKBEES.NS"
+    broad_index:
+      symbol: "^NSEI"
+      name: Nifty 50
+    risk_free_rate:
+      default_pct: 6.85
+      label: India 10Y G-Sec Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 6.25
+      label: RBI Repo Rate
+    default_tx_cost_bps: 12.0
+    default_slippage_bps: 5.0
+    fundamentals_profile: india
+    fundamental_fields: [nim, gnpa, nnpa, casa, car, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "^NSEBANK"
+        label: Nifty Bank Index
+        category: equity_index
+      - symbol: "^NSEI"
+        label: Nifty 50 Index
+        category: equity_index
+      - symbol: "USDINR=X"
+        label: USD/INR FX Rate
+        category: fx
+      - symbol: "^INDIAVIX"
+        label: India VIX
+        category: volatility
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+      - symbol: "GC=F"
+        label: Gold Futures
+        category: commodity
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+    crisis_ids: [gfc_2008, taper_2013, ilfs_2018, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, angel_one, zerodha_kite, twelve_data, alpha_vantage]
+
+  US:
+    name: United States
+    flag: "🇺🇸"
+    country_code: US
+    locale: en-US
+    currency: USD
+    currency_symbol: "$"
+    exchanges:
+      - code: NYSE
+        suffix: ""
+        name: New York Stock Exchange
+        timezone: America/New_York
+        open_time: "09:30"
+        close_time: "16:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: US
+      - code: NASDAQ
+        suffix: ""
+        name: NASDAQ Global Select
+        timezone: America/New_York
+        open_time: "09:30"
+        close_time: "16:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: US
+    default_exchange: NYSE
+    benchmark_index:
+      symbol: "XLF"
+      name: Financial Select Sector SPDR (XLF)
+      fallback_symbol: "^BKX"
+    broad_index:
+      symbol: "^GSPC"
+      name: S&P 500
+    risk_free_rate:
+      default_pct: 4.30
+      label: US 10Y Treasury Yield
+      source_symbol: "^TNX"
+    policy_rate:
+      default_pct: 4.50
+      label: Fed Funds Target Rate
+    default_tx_cost_bps: 2.0
+    default_slippage_bps: 2.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, nco, efficiency_ratio, tbv_per_share, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "XLF"
+        label: US Financials ETF (XLF)
+        category: equity_index
+      - symbol: "^GSPC"
+        label: S&P 500 Index
+        category: equity_index
+      - symbol: "^TNX"
+        label: US 10Y Treasury Yield
+        category: rates
+      - symbol: "^IRX"
+        label: US 3M T-Bill Yield
+        category: rates
+      - symbol: "^VIX"
+        label: CBOE VIX
+        category: volatility
+      - symbol: "DX-Y.NYB"
+        label: US Dollar Index (DXY)
+        category: fx
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+    crisis_ids: [gfc_2008, euro_2011, taper_2013, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, polygon, alpha_vantage, twelve_data, finnhub]
+
+  GB:
+    name: United Kingdom
+    flag: "🇬🇧"
+    country_code: GB
+    locale: en-GB
+    currency: GBP
+    currency_symbol: "£"
+    exchanges:
+      - code: LSE
+        suffix: ".L"
+        name: London Stock Exchange
+        timezone: Europe/London
+        open_time: "08:00"
+        close_time: "16:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: GB
+        sub_unit_currency: GBp
+        sub_unit_divisor: 100.0
+    default_exchange: LSE
+    benchmark_index:
+      symbol: "^FTSE"
+      name: FTSE 100 (UK Bank Proxy)
+      fallback_symbol: "HSBA.L"
+    broad_index:
+      symbol: "^FTSE"
+      name: FTSE 100
+    risk_free_rate:
+      default_pct: 4.45
+      label: UK 10Y Gilt Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 4.75
+      label: BoE Bank Rate
+    default_tx_cost_bps: 8.0
+    default_slippage_bps: 4.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, nco, efficiency_ratio, tbv_per_share, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "^FTSE"
+        label: FTSE 100 Index
+        category: equity_index
+      - symbol: "GBPUSD=X"
+        label: GBP/USD FX Rate
+        category: fx
+      - symbol: "EURGBP=X"
+        label: EUR/GBP FX Rate
+        category: fx
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+      - symbol: "BZ=F"
+        label: Brent Crude Oil
+        category: commodity
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+    crisis_ids: [gfc_2008, euro_2011, brexit_2016, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage, finnhub]
+
+  EU:
+    name: Eurozone
+    flag: "🇪🇺"
+    country_code: DE
+    locale: de-DE
+    currency: EUR
+    currency_symbol: "€"
+    exchanges:
+      - code: XETRA
+        suffix: ".DE"
+        name: Deutsche Börse XETRA
+        timezone: Europe/Berlin
+        open_time: "09:00"
+        close_time: "17:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: DE
+      - code: EPA
+        suffix: ".PA"
+        name: Euronext Paris
+        timezone: Europe/Paris
+        open_time: "09:00"
+        close_time: "17:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: FR
+      - code: AMS
+        suffix: ".AS"
+        name: Euronext Amsterdam
+        timezone: Europe/Amsterdam
+        open_time: "09:00"
+        close_time: "17:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: NL
+      - code: BIT
+        suffix: ".MI"
+        name: Borsa Italiana Milan
+        timezone: Europe/Rome
+        open_time: "09:00"
+        close_time: "17:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: IT
+      - code: BME
+        suffix: ".MC"
+        name: Bolsa de Madrid
+        timezone: Europe/Madrid
+        open_time: "09:00"
+        close_time: "17:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: ES
+    default_exchange: XETRA
+    benchmark_index:
+      symbol: "EXV1.DE"
+      name: iShares STOXX Europe 600 Banks ETF
+      fallback_symbol: "^STOXX50E"
+    broad_index:
+      symbol: "^STOXX50E"
+      name: EURO STOXX 50
+    risk_free_rate:
+      default_pct: 2.40
+      label: German 10Y Bund Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 3.00
+      label: ECB Deposit Facility Rate
+    default_tx_cost_bps: 6.0
+    default_slippage_bps: 3.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, nco, efficiency_ratio, tbv_per_share, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "EXV1.DE"
+        label: STOXX 600 Banks ETF
+        category: equity_index
+      - symbol: "^STOXX50E"
+        label: EURO STOXX 50
+        category: equity_index
+      - symbol: "EURUSD=X"
+        label: EUR/USD FX Rate
+        category: fx
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+      - symbol: "BZ=F"
+        label: Brent Crude Oil
+        category: commodity
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+    crisis_ids: [gfc_2008, euro_2011, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage, finnhub]
+
+  CH:
+    name: Switzerland
+    flag: "🇨🇭"
+    country_code: CH
+    locale: de-CH
+    currency: CHF
+    currency_symbol: "CHF "
+    exchanges:
+      - code: SIX
+        suffix: ".SW"
+        name: SIX Swiss Exchange
+        timezone: Europe/Zurich
+        open_time: "09:00"
+        close_time: "17:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: CH
+    default_exchange: SIX
+    benchmark_index:
+      symbol: "^SSMI"
+      name: Swiss Market Index (SMI)
+      fallback_symbol: "UBSG.SW"
+    broad_index:
+      symbol: "^SSMI"
+      name: Swiss Market Index
+    risk_free_rate:
+      default_pct: 0.60
+      label: Swiss 10Y Confederation Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 0.50
+      label: SNB Policy Rate
+    default_tx_cost_bps: 6.0
+    default_slippage_bps: 3.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, nco, efficiency_ratio, tbv_per_share, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "^SSMI"
+        label: Swiss Market Index
+        category: equity_index
+      - symbol: "USDCHF=X"
+        label: USD/CHF FX Rate
+        category: fx
+      - symbol: "EURCHF=X"
+        label: EUR/CHF FX Rate
+        category: fx
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+      - symbol: "GC=F"
+        label: Gold Futures
+        category: commodity
+    crisis_ids: [gfc_2008, euro_2011, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  JP:
+    name: Japan
+    flag: "🇯🇵"
+    country_code: JP
+    locale: ja-JP
+    currency: JPY
+    currency_symbol: "¥"
+    exchanges:
+      - code: TSE
+        suffix: ".T"
+        name: Tokyo Stock Exchange
+        timezone: Asia/Tokyo
+        open_time: "09:00"
+        close_time: "15:30"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: JP
+    default_exchange: TSE
+    benchmark_index:
+      symbol: "1615.T"
+      name: TOPIX Banks ETF (1615.T)
+      fallback_symbol: "^N225"
+    broad_index:
+      symbol: "^N225"
+      name: Nikkei 225
+    risk_free_rate:
+      default_pct: 1.05
+      label: Japan 10Y JGB Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 0.25
+      label: BoJ Policy Rate
+    default_tx_cost_bps: 4.0
+    default_slippage_bps: 3.0
+    fundamentals_profile: universal
+    fundamental_fields: [pb, pe, roe, roa, dividend_yield, nim, npl, cet1]
+    macro_variables:
+      - symbol: "1615.T"
+        label: TOPIX Banks ETF
+        category: equity_index
+      - symbol: "^N225"
+        label: Nikkei 225 Index
+        category: equity_index
+      - symbol: "USDJPY=X"
+        label: USD/JPY FX Rate
+        category: fx
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+    crisis_ids: [gfc_2008, covid_2020, svb_2023, yen_unwind_2024]
+    up_color_convention: red_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  HK:
+    name: Hong Kong
+    flag: "🇭🇰"
+    country_code: HK
+    locale: en-HK
+    currency: HKD
+    currency_symbol: "HK$"
+    exchanges:
+      - code: HKEX
+        suffix: ".HK"
+        name: Hong Kong Exchanges
+        timezone: Asia/Hong_Kong
+        open_time: "09:30"
+        close_time: "16:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: HK
+    default_exchange: HKEX
+    benchmark_index:
+      symbol: "^HSI"
+      name: Hang Seng Index
+      fallback_symbol: "2800.HK"
+    broad_index:
+      symbol: "^HSI"
+      name: Hang Seng Index
+    risk_free_rate:
+      default_pct: 3.55
+      label: HK 10Y Gov Bond Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 4.75
+      label: HKMA Base Rate
+    default_tx_cost_bps: 15.0
+    default_slippage_bps: 5.0
+    fundamentals_profile: universal
+    fundamental_fields: [pb, pe, roe, roa, dividend_yield, nim, npl, cet1]
+    macro_variables:
+      - symbol: "^HSI"
+        label: Hang Seng Index
+        category: equity_index
+      - symbol: "HKD=X"
+        label: USD/HKD FX Rate
+        category: fx
+      - symbol: "CNY=X"
+        label: USD/CNY FX Rate
+        category: fx
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+    crisis_ids: [gfc_2008, china_property_2021, covid_2020, svb_2023]
+    up_color_convention: red_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  CN:
+    name: China (A-Shares)
+    flag: "🇨🇳"
+    country_code: CN
+    locale: zh-CN
+    currency: CNY
+    currency_symbol: "¥"
+    exchanges:
+      - code: SSE
+        suffix: ".SS"
+        name: Shanghai Stock Exchange
+        timezone: Asia/Shanghai
+        open_time: "09:30"
+        close_time: "15:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: CN
+      - code: SZSE
+        suffix: ".SZ"
+        name: Shenzhen Stock Exchange
+        timezone: Asia/Shanghai
+        open_time: "09:30"
+        close_time: "15:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: CN
+    default_exchange: SSE
+    benchmark_index:
+      symbol: "000001.SS"
+      name: SSE Composite Index
+      fallback_symbol: "512800.SS"
+    broad_index:
+      symbol: "000001.SS"
+      name: SSE Composite Index
+    risk_free_rate:
+      default_pct: 1.95
+      label: China 10Y CGB Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 3.10
+      label: PBOC 1Y LPR
+    default_tx_cost_bps: 10.0
+    default_slippage_bps: 5.0
+    fundamentals_profile: universal
+    fundamental_fields: [pb, pe, roe, roa, dividend_yield, nim, npl, cet1]
+    macro_variables:
+      - symbol: "000001.SS"
+        label: SSE Composite Index
+        category: equity_index
+      - symbol: "CNY=X"
+        label: USD/CNY FX Rate
+        category: fx
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, china_property_2021, covid_2020]
+    up_color_convention: red_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  SG:
+    name: Singapore
+    flag: "🇸🇬"
+    country_code: SG
+    locale: en-SG
+    currency: SGD
+    currency_symbol: "S$"
+    exchanges:
+      - code: SGX
+        suffix: ".SI"
+        name: Singapore Exchange
+        timezone: Asia/Singapore
+        open_time: "09:00"
+        close_time: "17:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: SG
+    default_exchange: SGX
+    benchmark_index:
+      symbol: "^STI"
+      name: Straits Times Index
+      fallback_symbol: "ES3.SI"
+    broad_index:
+      symbol: "^STI"
+      name: Straits Times Index
+    risk_free_rate:
+      default_pct: 2.90
+      label: Singapore 10Y SGS Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 3.00
+      label: SORA Reference
+    default_tx_cost_bps: 12.0
+    default_slippage_bps: 4.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, efficiency_ratio, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "^STI"
+        label: Straits Times Index
+        category: equity_index
+      - symbol: "SGD=X"
+        label: USD/SGD FX Rate
+        category: fx
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, taper_2013, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  AU:
+    name: Australia
+    flag: "🇦🇺"
+    country_code: AU
+    locale: en-AU
+    currency: AUD
+    currency_symbol: "A$"
+    exchanges:
+      - code: ASX
+        suffix: ".AX"
+        name: Australian Securities Exchange
+        timezone: Australia/Sydney
+        open_time: "10:00"
+        close_time: "16:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: AU
+    default_exchange: ASX
+    benchmark_index:
+      symbol: "^AXFJ"
+      name: S&P/ASX 200 Financials
+      fallback_symbol: "^AXJO"
+    broad_index:
+      symbol: "^AXJO"
+      name: S&P/ASX 200
+    risk_free_rate:
+      default_pct: 4.35
+      label: Australia 10Y ACGB Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 4.35
+      label: RBA Cash Rate
+    default_tx_cost_bps: 8.0
+    default_slippage_bps: 3.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, efficiency_ratio, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "^AXJO"
+        label: S&P/ASX 200
+        category: equity_index
+      - symbol: "AUDUSD=X"
+        label: AUD/USD FX Rate
+        category: fx
+      - symbol: "HG=F"
+        label: Copper Futures
+        category: commodity
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  CA:
+    name: Canada
+    flag: "🇨🇦"
+    country_code: CA
+    locale: en-CA
+    currency: CAD
+    currency_symbol: "C$"
+    exchanges:
+      - code: TSX
+        suffix: ".TO"
+        name: Toronto Stock Exchange
+        timezone: America/Toronto
+        open_time: "09:30"
+        close_time: "16:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: CA
+    default_exchange: TSX
+    benchmark_index:
+      symbol: "ZEB.TO"
+      name: BMO Equal Weight Banks Index ETF
+      fallback_symbol: "^GSPTSE"
+    broad_index:
+      symbol: "^GSPTSE"
+      name: S&P/TSX Composite
+    risk_free_rate:
+      default_pct: 3.30
+      label: Canada 10Y GoC Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 3.25
+      label: BoC Policy Rate
+    default_tx_cost_bps: 5.0
+    default_slippage_bps: 3.0
+    fundamentals_profile: us_eu
+    fundamental_fields: [cet1, nim, npl, efficiency_ratio, pb, pe, roe, roa, dividend_yield]
+    macro_variables:
+      - symbol: "ZEB.TO"
+        label: Canada Banks ETF (ZEB.TO)
+        category: equity_index
+      - symbol: "^GSPTSE"
+        label: S&P/TSX Composite
+        category: equity_index
+      - symbol: "CAD=X"
+        label: USD/CAD FX Rate
+        category: fx
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, covid_2020, svb_2023]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  BR:
+    name: Brazil
+    flag: "🇧🇷"
+    country_code: BR
+    locale: pt-BR
+    currency: BRL
+    currency_symbol: "R$"
+    exchanges:
+      - code: B3
+        suffix: ".SA"
+        name: B3 São Paulo Stock Exchange
+        timezone: America/Sao_Paulo
+        open_time: "10:00"
+        close_time: "17:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: BR
+    default_exchange: B3
+    benchmark_index:
+      symbol: "^BVSP"
+      name: Ibovespa Index
+      fallback_symbol: "ITUB4.SA"
+    broad_index:
+      symbol: "^BVSP"
+      name: Ibovespa Index
+    risk_free_rate:
+      default_pct: 12.20
+      label: Brazil 10Y NTN-F Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 11.25
+      label: BCB Selic Rate
+    default_tx_cost_bps: 10.0
+    default_slippage_bps: 5.0
+    fundamentals_profile: universal
+    fundamental_fields: [pb, pe, roe, roa, dividend_yield, nim, npl]
+    macro_variables:
+      - symbol: "^BVSP"
+        label: Ibovespa Index
+        category: equity_index
+      - symbol: "BRL=X"
+        label: USD/BRL FX Rate
+        category: fx
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, taper_2013, covid_2020]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  ZA:
+    name: South Africa
+    flag: "🇿🇦"
+    country_code: ZA
+    locale: en-ZA
+    currency: ZAR
+    currency_symbol: "R"
+    exchanges:
+      - code: JSE
+        suffix: ".JO"
+        name: Johannesburg Stock Exchange
+        timezone: Africa/Johannesburg
+        open_time: "09:00"
+        close_time: "17:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: ZA
+        sub_unit_currency: ZAc
+        sub_unit_divisor: 100.0
+    default_exchange: JSE
+    benchmark_index:
+      symbol: "^J203.JO"
+      name: FTSE/JSE All Share
+      fallback_symbol: "SBK.JO"
+    broad_index:
+      symbol: "^J203.JO"
+      name: FTSE/JSE All Share
+    risk_free_rate:
+      default_pct: 10.40
+      label: South Africa 10Y Bond Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 7.75
+      label: SARB Repo Rate
+    default_tx_cost_bps: 15.0
+    default_slippage_bps: 6.0
+    fundamentals_profile: universal
+    fundamental_fields: [pb, pe, roe, roa, dividend_yield, nim, npl]
+    macro_variables:
+      - symbol: "ZAR=X"
+        label: USD/ZAR FX Rate
+        category: fx
+      - symbol: "GC=F"
+        label: Gold Futures
+        category: commodity
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, taper_2013, covid_2020]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]
+
+  ME:
+    name: Middle East (GCC)
+    flag: "🇦🇪"
+    country_code: AE
+    locale: en-AE
+    currency: SAR
+    currency_symbol: "SAR "
+    exchanges:
+      - code: TADAWUL
+        suffix: ".SR"
+        name: Saudi Exchange (Tadawul)
+        timezone: Asia/Riyadh
+        open_time: "10:00"
+        close_time: "15:00"
+        trading_days: [6, 0, 1, 2, 3]
+        holiday_country: SA
+      - code: ADX
+        suffix: ".AE"
+        name: Abu Dhabi Securities Exchange
+        timezone: Asia/Dubai
+        open_time: "10:00"
+        close_time: "15:00"
+        trading_days: [0, 1, 2, 3, 4]
+        holiday_country: AE
+      - code: QSE
+        suffix: ".QA"
+        name: Qatar Stock Exchange
+        timezone: Asia/Qatar
+        open_time: "09:30"
+        close_time: "13:15"
+        trading_days: [6, 0, 1, 2, 3]
+        holiday_country: null
+    default_exchange: TADAWUL
+    benchmark_index:
+      symbol: "^TASI.SR"
+      name: Tadawul All Share Index
+      fallback_symbol: "1120.SR"
+    broad_index:
+      symbol: "^TASI.SR"
+      name: Tadawul All Share Index
+    risk_free_rate:
+      default_pct: 5.10
+      label: KSA 10Y Sovereign Yield
+      source_symbol: null
+    policy_rate:
+      default_pct: 5.25
+      label: SAMA Repo Rate
+    default_tx_cost_bps: 12.0
+    default_slippage_bps: 5.0
+    fundamentals_profile: universal
+    fundamental_fields: [pb, pe, roe, roa, dividend_yield, nim, npl]
+    macro_variables:
+      - symbol: "BZ=F"
+        label: Brent Crude Oil
+        category: commodity
+      - symbol: "CL=F"
+        label: WTI Crude Oil
+        category: commodity
+      - symbol: "DX-Y.NYB"
+        label: US Dollar Index (DXY)
+        category: fx
+      - symbol: "^TNX"
+        label: US 10Y Yield
+        category: rates
+      - symbol: "^VIX"
+        label: Global VIX
+        category: volatility
+    crisis_ids: [gfc_2008, oil_crash_2014, covid_2020]
+    up_color_convention: green_up
+    data_providers: [yfinance, twelve_data, alpha_vantage]

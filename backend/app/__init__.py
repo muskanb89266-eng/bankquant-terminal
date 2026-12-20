@@ -1,0 +1,1 @@
+"""BankQuant Terminal backend package."""

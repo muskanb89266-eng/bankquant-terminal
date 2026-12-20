@@ -1,0 +1,130 @@
+events:
+  gfc_2008:
+    id: gfc_2008
+    name: 2008 Global Financial Crisis
+    start: "2008-09-01"
+    end: "2009-03-31"
+    description: Post-Lehman global banking meltdown and liquidity freeze across US, Europe, and EM markets.
+    default_shocks:
+      equity_shock_pct: -45.0
+      rate_bps: -200
+      npa_bps: 350
+      fx_shock_pct: -12.0
+    regions: [ALL]
+
+  euro_2011:
+    id: euro_2011
+    name: 2011 Eurozone Sovereign Debt Crisis
+    start: "2011-05-01"
+    end: "2011-12-31"
+    description: Sovereign spread widening (PIIGS), bank funding stress, and European equity selloff.
+    default_shocks:
+      equity_shock_pct: -32.0
+      rate_bps: 100
+      npa_bps: 200
+      fx_shock_pct: -10.0
+    regions: [EU, GB, CH, US]
+
+  taper_2013:
+    id: taper_2013
+    name: 2013 Fed Taper Tantrum
+    start: "2013-05-22"
+    end: "2013-09-05"
+    description: Sharp surge in US yields causing EM currency depreciation and bank multiple compression.
+    default_shocks:
+      equity_shock_pct: -18.0
+      rate_bps: 125
+      npa_bps: 80
+      fx_shock_pct: -15.0
+    regions: [IN, BR, ZA, SG, US]
+
+  oil_crash_2014:
+    id: oil_crash_2014
+    name: 2014–2016 Oil Price Crash
+    start: "2014-06-20"
+    end: "2016-02-11"
+    description: Sharp crude decline tightening GCC liquidity and pressuring energy-linked loan books.
+    default_shocks:
+      equity_shock_pct: -24.0
+      rate_bps: 50
+      npa_bps: 140
+      fx_shock_pct: -4.0
+    regions: [ME, CA, BR]
+
+  brexit_2016:
+    id: brexit_2016
+    name: 2016 Brexit Referendum Shock
+    start: "2016-06-23"
+    end: "2016-07-06"
+    description: Historic GBP plunge and immediate repricing of UK domestic banks.
+    default_shocks:
+      equity_shock_pct: -20.0
+      rate_bps: -25
+      npa_bps: 60
+      fx_shock_pct: -11.0
+    regions: [GB, EU]
+
+  ilfs_2018:
+    id: ilfs_2018
+    name: 2018 India IL&FS / NBFC Crisis
+    start: "2018-09-01"
+    end: "2018-10-31"
+    description: Credit crunch triggered by IL&FS defaults affecting Indian banks and NBFC lenders.
+    default_shocks:
+      equity_shock_pct: -16.0
+      rate_bps: 75
+      npa_bps: 180
+      fx_shock_pct: -6.0
+    regions: [IN]
+
+  covid_2020:
+    id: covid_2020
+    name: 2020 COVID-19 Liquidity Shock
+    start: "2020-02-19"
+    end: "2020-03-31"
+    description: Fastest global drawdown in modern history with moratorium and credit-loss fears.
+    default_shocks:
+      equity_shock_pct: -35.0
+      rate_bps: -150
+      npa_bps: 220
+      fx_shock_pct: -8.0
+    regions: [ALL]
+
+  china_property_2021:
+    id: china_property_2021
+    name: 2021–2022 China Property Stress
+    start: "2021-06-01"
+    end: "2022-10-31"
+    description: Developer defaults weighing on mainland Chinese and Hong Kong bank valuations.
+    default_shocks:
+      equity_shock_pct: -28.0
+      rate_bps: -40
+      npa_bps: 200
+      fx_shock_pct: -9.0
+    regions: [CN, HK]
+
+  svb_2023:
+    id: svb_2023
+    name: 2023 SVB / Credit Suisse Banking Turmoil
+    start: "2023-03-08"
+    end: "2023-03-27"
+    description: Duration losses, uninsured deposit flight, and AT1 wipeout contagion across global banks.
+    default_shocks:
+      equity_shock_pct: -22.0
+      rate_bps: 150
+      npa_bps: 110
+      fx_shock_pct: -3.0
+    regions: [US, CH, EU, GB, JP, IN, SG, AU, CA, HK]
+
+  yen_unwind_2024:
+    id: yen_unwind_2024
+    name: 2024 BoJ Hike & Yen Carry Unwind
+    start: "2024-07-31"
+    end: "2024-08-06"
+    description: Rapid Nikkei/TOPIX Banks pullback following BoJ tightening and sharp JPY appreciation.
+    default_shocks:
+      equity_shock_pct: -19.0
+      rate_bps: 50
+      npa_bps: 40
+      fx_shock_pct: 10.0
+    regions: [JP, US]

@@ -1,0 +1,228 @@
+presets:
+  GLOBAL:
+    name: Global Banks Leaders
+    description: Flagship listed banks across US, India, UK, Europe, Japan, China/HK, Singapore & Canada
+    region: GLOBAL
+    flag: "🌍"
+    tickers:
+      - { symbol: "JPM", name: "JPMorgan Chase & Co.", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "BAC", name: "Bank of America Corp.", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "HDFCBANK.NS", name: "HDFC Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "ICICIBANK.NS", name: "ICICI Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "HSBA.L", name: "HSBC Holdings plc", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "8306.T", name: "Mitsubishi UFJ Financial Group", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "1398.HK", name: "ICBC (HKEX)", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "BNP.PA", name: "BNP Paribas SA", region: "EU", exchange: "EPA", currency: "EUR" }
+      - { symbol: "D05.SI", name: "DBS Group Holdings", region: "SG", exchange: "SGX", currency: "SGD" }
+      - { symbol: "RY.TO", name: "Royal Bank of Canada", region: "CA", exchange: "TSX", currency: "CAD" }
+
+  IN:
+    name: India — Nifty Bank Leaders
+    description: Top 10 listed Indian banks on NSE plus Nifty Bank Index
+    region: IN
+    flag: "🇮🇳"
+    benchmark: "^NSEBANK"
+    tickers:
+      - { symbol: "HDFCBANK.NS", name: "HDFC Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "ICICIBANK.NS", name: "ICICI Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "SBIN.NS", name: "State Bank of India", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "KOTAKBANK.NS", name: "Kotak Mahindra Bank", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "AXISBANK.NS", name: "Axis Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "INDUSINDBK.NS", name: "IndusInd Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "BANKBARODA.NS", name: "Bank of Baroda", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "PNB.NS", name: "Punjab National Bank", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "FEDERALBNK.NS", name: "Federal Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+      - { symbol: "IDFCFIRSTB.NS", name: "IDFC First Bank Ltd.", region: "IN", exchange: "NSE", currency: "INR" }
+
+  US:
+    name: US — Money Center & Regional Banks
+    description: Top 10 listed US banks on NYSE/NASDAQ plus XLF benchmark
+    region: US
+    flag: "🇺🇸"
+    benchmark: "XLF"
+    tickers:
+      - { symbol: "JPM", name: "JPMorgan Chase & Co.", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "BAC", name: "Bank of America Corp.", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "WFC", name: "Wells Fargo & Company", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "C", name: "Citigroup Inc.", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "GS", name: "Goldman Sachs Group", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "MS", name: "Morgan Stanley", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "USB", name: "U.S. Bancorp", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "PNC", name: "PNC Financial Services", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "TFC", name: "Truist Financial Corp.", region: "US", exchange: "NYSE", currency: "USD" }
+      - { symbol: "COF", name: "Capital One Financial", region: "US", exchange: "NYSE", currency: "USD" }
+
+  GB:
+    name: UK — FTSE Banks
+    description: Major UK-listed banks on the London Stock Exchange
+    region: GB
+    flag: "🇬🇧"
+    benchmark: "^FTSE"
+    tickers:
+      - { symbol: "HSBA.L", name: "HSBC Holdings plc", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "BARC.L", name: "Barclays plc", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "LLOY.L", name: "Lloyds Banking Group", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "NWG.L", name: "NatWest Group plc", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "STAN.L", name: "Standard Chartered plc", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "MTRO.L", name: "Metro Bank Holdings", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "OSB.L", name: "OSB Group plc", region: "GB", exchange: "LSE", currency: "GBP" }
+      - { symbol: "CBG.L", name: "Close Brothers Group", region: "GB", exchange: "LSE", currency: "GBP" }
+
+  EU:
+    name: Europe — STOXX Banks Leaders
+    description: Leading Eurozone listed banks across Germany, France, Netherlands, Italy & Spain
+    region: EU
+    flag: "🇪🇺"
+    benchmark: "EXV1.DE"
+    tickers:
+      - { symbol: "BNP.PA", name: "BNP Paribas SA", region: "EU", exchange: "EPA", currency: "EUR" }
+      - { symbol: "SAN.MC", name: "Banco Santander SA", region: "EU", exchange: "BME", currency: "EUR" }
+      - { symbol: "BBVA.MC", name: "BBVA SA", region: "EU", exchange: "BME", currency: "EUR" }
+      - { symbol: "INGA.AS", name: "ING Groep NV", region: "EU", exchange: "AMS", currency: "EUR" }
+      - { symbol: "UCG.MI", name: "UniCredit SpA", region: "EU", exchange: "BIT", currency: "EUR" }
+      - { symbol: "ISP.MI", name: "Intesa Sanpaolo SpA", region: "EU", exchange: "BIT", currency: "EUR" }
+      - { symbol: "DBK.DE", name: "Deutsche Bank AG", region: "EU", exchange: "XETRA", currency: "EUR" }
+      - { symbol: "CBK.DE", name: "Commerzbank AG", region: "EU", exchange: "XETRA", currency: "EUR" }
+      - { symbol: "GLE.PA", name: "Société Générale SA", region: "EU", exchange: "EPA", currency: "EUR" }
+      - { symbol: "ACA.PA", name: "Crédit Agricole SA", region: "EU", exchange: "EPA", currency: "EUR" }
+
+  CH:
+    name: Switzerland — SIX Banks
+    description: Major Swiss banks listed on SIX Swiss Exchange
+    region: CH
+    flag: "🇨🇭"
+    benchmark: "^SSMI"
+    tickers:
+      - { symbol: "UBSG.SW", name: "UBS Group AG", region: "CH", exchange: "SIX", currency: "CHF" }
+      - { symbol: "BAER.SW", name: "Julius Bär Group Ltd.", region: "CH", exchange: "SIX", currency: "CHF" }
+      - { symbol: "CMBN.SW", name: "Cembra Money Bank", region: "CH", exchange: "SIX", currency: "CHF" }
+      - { symbol: "VBSN.SW", name: "Vaudoise / Cantonal Proxy", region: "CH", exchange: "SIX", currency: "CHF" }
+      - { symbol: "BCVN.SW", name: "Banque Cantonale Vaudoise", region: "CH", exchange: "SIX", currency: "CHF" }
+      - { symbol: "EFGN.SW", name: "EFG International AG", region: "CH", exchange: "SIX", currency: "CHF" }
+
+  JP:
+    name: Japan — TOPIX Banks
+    description: Megabanks and major regional banks on the Tokyo Stock Exchange
+    region: JP
+    flag: "🇯🇵"
+    benchmark: "1615.T"
+    tickers:
+      - { symbol: "8306.T", name: "Mitsubishi UFJ Financial (MUFG)", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "8316.T", name: "Sumitomo Mitsui Financial (SMFG)", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "8411.T", name: "Mizuho Financial Group", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "8308.T", name: "Resona Holdings Inc.", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "8309.T", name: "Sumitomo Mitsui Trust Group", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "7186.T", name: "Concordia Financial Group", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "8331.T", name: "Chiba Bank Ltd.", region: "JP", exchange: "TSE", currency: "JPY" }
+      - { symbol: "8354.T", name: "Fukuoka Financial Group", region: "JP", exchange: "TSE", currency: "JPY" }
+
+  HK:
+    name: Hong Kong & China (HKEX)
+    description: Big-4 Chinese banks (H-shares) and Hong Kong banks on HKEX
+    region: HK
+    flag: "🇭🇰"
+    benchmark: "^HSI"
+    tickers:
+      - { symbol: "0939.HK", name: "China Construction Bank", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "1398.HK", name: "ICBC", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "3988.HK", name: "Bank of China", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "1288.HK", name: "Agricultural Bank of China", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "3968.HK", name: "China Merchants Bank", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "0005.HK", name: "HSBC Holdings (HK)", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "0011.HK", name: "Hang Seng Bank", region: "HK", exchange: "HKEX", currency: "HKD" }
+      - { symbol: "2388.HK", name: "BOC Hong Kong Holdings", region: "HK", exchange: "HKEX", currency: "HKD" }
+
+  CN:
+    name: China — A-Shares (SSE/SZSE)
+    description: Major Mainland Chinese banks on Shanghai & Shenzhen exchanges
+    region: CN
+    flag: "🇨🇳"
+    benchmark: "000001.SS"
+    tickers:
+      - { symbol: "601398.SS", name: "ICBC (A-Share)", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "601939.SS", name: "China Construction Bank (A)", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "601288.SS", name: "Agricultural Bank of China (A)", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "601988.SS", name: "Bank of China (A)", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "600036.SS", name: "China Merchants Bank (A)", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "601166.SS", name: "Industrial Bank Co.", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "600000.SS", name: "Shanghai Pudong Dev Bank", region: "CN", exchange: "SSE", currency: "CNY" }
+      - { symbol: "000001.SZ", name: "Ping An Bank", region: "CN", exchange: "SZSE", currency: "CNY" }
+
+  SG:
+    name: Singapore — SGX Banks
+    description: Singapore's Big Three listed banks on SGX
+    region: SG
+    flag: "🇸🇬"
+    benchmark: "^STI"
+    tickers:
+      - { symbol: "D05.SI", name: "DBS Group Holdings", region: "SG", exchange: "SGX", currency: "SGD" }
+      - { symbol: "O39.SI", name: "Oversea-Chinese Banking (OCBC)", region: "SG", exchange: "SGX", currency: "SGD" }
+      - { symbol: "U11.SI", name: "United Overseas Bank (UOB)", region: "SG", exchange: "SGX", currency: "SGD" }
+
+  AU:
+    name: Australia — Big Four + Regionals
+    description: Major Australian listed banks on ASX
+    region: AU
+    flag: "🇦🇺"
+    benchmark: "^AXFJ"
+    tickers:
+      - { symbol: "CBA.AX", name: "Commonwealth Bank", region: "AU", exchange: "ASX", currency: "AUD" }
+      - { symbol: "NAB.AX", name: "National Australia Bank", region: "AU", exchange: "ASX", currency: "AUD" }
+      - { symbol: "WBC.AX", name: "Westpac Banking Corp.", region: "AU", exchange: "ASX", currency: "AUD" }
+      - { symbol: "ANZ.AX", name: "ANZ Group Holdings", region: "AU", exchange: "ASX", currency: "AUD" }
+      - { symbol: "MQG.AX", name: "Macquarie Group Ltd.", region: "AU", exchange: "ASX", currency: "AUD" }
+      - { symbol: "BOQ.AX", name: "Bank of Queensland", region: "AU", exchange: "ASX", currency: "AUD" }
+      - { symbol: "BEN.AX", name: "Bendigo & Adelaide Bank", region: "AU", exchange: "ASX", currency: "AUD" }
+
+  CA:
+    name: Canada — Big Six Banks
+    description: Canada's Big Six listed banks on TSX
+    region: CA
+    flag: "🇨🇦"
+    benchmark: "ZEB.TO"
+    tickers:
+      - { symbol: "RY.TO", name: "Royal Bank of Canada", region: "CA", exchange: "TSX", currency: "CAD" }
+      - { symbol: "TD.TO", name: "Toronto-Dominion Bank", region: "CA", exchange: "TSX", currency: "CAD" }
+      - { symbol: "BMO.TO", name: "Bank of Montreal", region: "CA", exchange: "TSX", currency: "CAD" }
+      - { symbol: "BNS.TO", name: "Bank of Nova Scotia", region: "CA", exchange: "TSX", currency: "CAD" }
+      - { symbol: "CM.TO", name: "CIBC", region: "CA", exchange: "TSX", currency: "CAD" }
+      - { symbol: "NA.TO", name: "National Bank of Canada", region: "CA", exchange: "TSX", currency: "CAD" }
+
+  BR:
+    name: Brazil — B3 Banks
+    description: Major Brazilian banks listed on B3
+    region: BR
+    flag: "🇧🇷"
+    benchmark: "^BVSP"
+    tickers:
+      - { symbol: "ITUB4.SA", name: "Itaú Unibanco Holding", region: "BR", exchange: "B3", currency: "BRL" }
+      - { symbol: "BBDC4.SA", name: "Banco Bradesco SA", region: "BR", exchange: "B3", currency: "BRL" }
+      - { symbol: "BBAS3.SA", name: "Banco do Brasil SA", region: "BR", exchange: "B3", currency: "BRL" }
+      - { symbol: "SANB11.SA", name: "Banco Santander Brasil", region: "BR", exchange: "B3", currency: "BRL" }
+      - { symbol: "BPAC11.SA", name: "BTG Pactual", region: "BR", exchange: "B3", currency: "BRL" }
+
+  ZA:
+    name: South Africa — JSE Banks
+    description: Major South African banks on JSE
+    region: ZA
+    flag: "🇿🇦"
+    benchmark: "^J203.JO"
+    tickers:
+      - { symbol: "SBK.JO", name: "Standard Bank Group", region: "ZA", exchange: "JSE", currency: "ZAR" }
+      - { symbol: "FSR.JO", name: "FirstRand Ltd.", region: "ZA", exchange: "JSE", currency: "ZAR" }
+      - { symbol: "ABG.JO", name: "Absa Group Ltd.", region: "ZA", exchange: "JSE", currency: "ZAR" }
+      - { symbol: "NED.JO", name: "Nedbank Group Ltd.", region: "ZA", exchange: "JSE", currency: "ZAR" }
+      - { symbol: "CPI.JO", name: "Capitec Bank Holdings", region: "ZA", exchange: "JSE", currency: "ZAR" }
+
+  ME:
+    name: Middle East — GCC Banks
+    description: Leading Saudi, UAE & Qatar banks
+    region: ME
+    flag: "🇦🇪"
+    benchmark: "^TASI.SR"
+    tickers:
+      - { symbol: "1120.SR", name: "Al Rajhi Bank", region: "ME", exchange: "TADAWUL", currency: "SAR" }
+      - { symbol: "1180.SR", name: "Saudi National Bank (SNB)", region: "ME", exchange: "TADAWUL", currency: "SAR" }
+      - { symbol: "1010.SR", name: "Riyad Bank", region: "ME", exchange: "TADAWUL", currency: "SAR" }
+      - { symbol: "FAB.AE", name: "First Abu Dhabi Bank", region: "ME", exchange: "ADX", currency: "AED" }
+      - { symbol: "QNBK.QA", name: "Qatar National Bank", region: "ME", exchange: "QSE", currency: "QAR" }

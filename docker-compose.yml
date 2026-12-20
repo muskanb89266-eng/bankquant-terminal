@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    container_name: bankquant-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./backend/app/data:/app/app/data
+      - backend_cache:/app/cache
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: bankquant-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_cache:
