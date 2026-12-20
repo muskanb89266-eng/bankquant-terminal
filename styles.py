@@ -1,14 +1,6 @@
 import streamlit as st
 
 CSS = """
-/* Main page background */
-.stApp,
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"],
-[data-testid="stHeader"],
-[data-testid="stBottom"] > div {
-    background-color: #0B1220 !important;
-}
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
